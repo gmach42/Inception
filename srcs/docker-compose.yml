@@ -1,0 +1,43 @@
+services:
+  nginx:
+    build: requirements/nginx
+    image: nginx:inception
+    ports: ["443:443"]
+    networks: [inception]
+    restart: unless-stopped
+
+  mariadb:
+    build: requirements/mariadb
+    image: mariadb:inception
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+    secrets: [db_password, db_root_password]
+    volumes: [mariadb_data:/var/lib/mysql]
+    networks: [inception]
+    restart: unless-stopped
+
+  # wordpress:
+  #   build: requirements/wordpress
+  #   image: wordpress:inception
+  #   environment:
+  #   volumes: [wordpress_data:/var/lib/wordpress]
+  #   networks: [inception]
+  #   restart: unless-stopped
+
+networks:
+  inception:
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /home/gmach/data/mariadb
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  db_root_password:
+    file: ../secrets/db_root_password.txt
