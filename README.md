@@ -23,7 +23,7 @@ RUN openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 	-out /etc/ssl/certs/nginx-selfsigned.crt
 ```
 
-- req -x509: indicate we want to create a self assigned cert
+- req -x509: indicate we want to create a self-signed cert
 - nodes: skip passphrase option
 - days 365: time a validity of the certificate
 - newkey rsa:2048: generate a RSA key to sign the certificate that is 2048 bits long
@@ -36,5 +36,5 @@ NGINX Front
 
 [Set-up NGINX from scratch](https://codingwithmanny.medium.com/configure-self-signed-ssl-for-nginx-docker-from-a-scratch-7c2bcd5478c6)
 [Stackoverflow topic on how to set up ssl certificate for nginx in a container](https://stackoverflow.com/questions/51399883/adding-ssl-certs-to-nginx-docker-container)
-[How To Install TLS/SSL on Docker Nginx Container](https://dev.to/macelux/how-to-install-tlsssl-on-docker-nginx-container-with-lets-encrypt-34c5)
+[How To Install TLS/SSL on Docker Nginx Container with Let's Encrypt](https://dev.to/macelux/how-to-install-tlsssl-on-docker-nginx-container-with-lets-encrypt-34c5)
 [How To Create a Self-Signed SSL Certificate for Nginx on Debian 10](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-on-debian-10)

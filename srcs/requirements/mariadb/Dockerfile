@@ -1,7 +1,7 @@
 FROM debian:bookworm
 
 RUN apt update \
-	&& apt install mariadb-server -y \
+	&& apt install mariadb-server -y
 RUN apt install vim -y && apt install curl -y
 RUN rm -rf /var/lib/apt/lists/* /var/lib/mysql/*
 
