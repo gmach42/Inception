@@ -6,6 +6,15 @@ services:
     # !override replaces the original list instead of adding to it.
     ports: !override
     - "127.0.0.1:${DEV_PORT:-8443}:443"
+    # Debian's nginx sends the host to PHP without its port. With a port other
+    # than 443, WordPress would redirect to itself forever, so add it back.
+    command:
+    - sh
+    - -c
+    - >-
+      sed -i 's/\(HTTP_HOST *\)\$$host;/\1$$host:${DEV_PORT:-8443};/'
+      /etc/nginx/fastcgi_params /etc/nginx/fastcgi.conf
+      && exec nginx -g 'daemon off;'
 
   wordpress:
     environment:
