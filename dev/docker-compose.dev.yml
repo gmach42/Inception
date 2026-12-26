@@ -1,0 +1,20 @@
+# TEMPORARY: overrides used to work outside the VM (see dev/dev.sh).
+# Merged on top of srcs/docker-compose.yml, which stays untouched.
+services:
+  nginx:
+    # Port 443 is not available without root, so use a high port.
+    # !override replaces the original list instead of adding to it.
+    ports: !override
+    - "127.0.0.1:${DEV_PORT:-8443}:443"
+
+  wordpress:
+    environment:
+      # localhost works in any browser without editing /etc/hosts.
+      DOMAIN_NAME: localhost:${DEV_PORT:-8443}
+
+# Plain Docker volumes: no dependency on /home/gmach/data, no sudo to clean up.
+volumes:
+  mariadb_data: !override
+    driver: local
+  wordpress_data: !override
+    driver: local
