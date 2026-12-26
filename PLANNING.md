@@ -28,16 +28,16 @@ Les bonus ne sont évalués que si la partie obligatoire est parfaite : ils vien
 ### 1. Finir WordPress
 
 - [ ] Relire le Dockerfile, `www.conf` et `init.sh` jusqu'à savoir expliquer chaque ligne
-- [ ] `init.sh` : installer le site avec `wp core install`, seulement s'il ne l'est pas déjà
-- [ ] `init.sh` : créer le second utilisateur avec `wp user create`
+- [x] `init.sh` : installer le site avec `wp core install`, seulement s'il ne l'est pas déjà
+- [x] `init.sh` : créer le second utilisateur avec `wp user create`
 - [ ] Vérifier que le login administrateur ne contient pas « admin »
 
 **Fini quand** `./dev/dev.sh exec wordpress wp user list --allow-root` affiche les deux utilisateurs.
 
 ### 2. Relier nginx à PHP
 
-- [ ] Activer `location /` avec `try_files`
-- [ ] Ajouter `location ~ \.php$` : `fastcgi_params`, `SCRIPT_FILENAME`, `fastcgi_pass wordpress:9000`
+- [x] Activer `location /` avec `try_files`
+- [x] Ajouter `location ~ \.php$` : `fastcgi_params`, `SCRIPT_FILENAME`, `fastcgi_pass wordpress:9000`
 
 **Fini quand** le site et `/wp-admin` s'ouvrent sur https://localhost:8443.
 
